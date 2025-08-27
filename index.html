@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Sanjy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff8f0 0%, #ffe6cc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(255, 102, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #ff7b00, #ff5500);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-text {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-welcome {
+            background: white;
+            color: #ff6600;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+        }
+        
+        .btn-welcome:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 102, 0, 0.4);
+        }
+        
+        .payment-content {
+            padding: 30px;
+        }
+        
+        .section-title {
+            color: #ff6600;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 24px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #ff6600;
+            margin: 8px auto;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .payment-card {
+            background: #fffaf5;
+            border-radius: 15px;
+            padding: 20px;
+            width: 100%;
+            max-width: 320px;
+            box-shadow: 0 8px 20px rgba(255, 102, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .payment-icon {
+            width: 50px;
+            height: 50px;
+            background: #ffeedd;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            color: #ff6600;
+            font-size: 24px;
+        }
+        
+        .payment-title {
+            font-size: 20px;
+            color: #ff6600;
+            font-weight: bold;
+        }
+        
+        .qris-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .qris-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            border: 1px solid #ffddcc;
+            margin: 0 auto;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .qris-image img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        
+        .payment-info {
+            background: #fff5eb;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .info-text {
+            color: #333;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-text i {
+            color: #ff6600;
+            margin-right: 10px;
+        }
+        
+        .copy-btn {
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: #e55d00;
+        }
+        
+        .developer-contact {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ffccaa;
+        }
+        
+        .developer-contact p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .telegram-btn:hover {
+            background: #006da3;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.3);
+        }
+        
+        .telegram-btn i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #fff5eb;
+            color: #ff6600;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .payment-card {
+                max-width: 100%;
+            }
+            
+            header {
+                padding: 20px 15px;
+            }
+            
+            .logo {
+                font-size: 28px;
+            }
+            
+            .welcome-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">SANJY PAYMENT</div>
+            <div class="welcome-text">Selamat Datang di Layanan Pembayaran</div>
+            <button class="btn-welcome">WELCOME TO PAYMENT SANJY</button>
+        </header>
+        
+        <div class="payment-content">
+            <h2 class="section-title">Metode Pembayaran Tersedia</h2>
+            
+            <div class="payment-methods">
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="payment-title">QRIS</div>
+                    </div>
+                    
+                    <div class="qris-container">
+                        <div class="qris-image">
+                            <img src="https://files.catbox.moe/okonak.jpg" alt="QRIS Payment">
+                        </div>
+                        <p>Scan QRIS untuk pembayaran</p>
+                    </div>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-title">DANA</div>
+                    </div>
+                    
+                    <div class="payment-info">
+                        <p class="info-text">
+                            <i class="fas fa-phone"></i>
+                            Nomor DANA: 083192711644
+                        </p>
+                        <button class="copy-btn" onclick="copyToClipboard('083192711644')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="payment-title">GoPay</div>
+                    </div>
+                    
+                    <div class="payment-info">
+                        <p class="info-text">
+                            <i class="fas fa-phone"></i>
+                            Nomor GoPay: 083192711644
+                        </p>
+                        <button class="copy-btn" onclick="copyToClipboard('083192711644')">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="developer-contact">
+                <p>Butuh bantuan atau memiliki pertanyaan?</p>
+                <a href="https://t.me/Sanjyyyyyy" class="telegram-btn" target="_blank">
+                    <i class="fab fa-telegram"></i> Hubungi Developer
+                </a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Sanjy Payment - All rights reserved</p>
+        </footer>
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin teks ke clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Berhasil disalin: ' + text);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+            });
+        }
+        
+        // Animasi untuk tombol welcome
+        const welcomeBtn = document.querySelector('.btn-welcome');
+        welcomeBtn.addEventListener('click', () => {
+            welcomeBtn.textContent = 'Terima Kasih!';
+            welcomeBtn.style.background = '#4caf50';
+            welcomeBtn.style.color = 'white';
+            
+            setTimeout(() => {
+                welcomeBtn.textContent = 'WELCOME TO PAYMENT SANJY';
+                welcomeBtn.style.background = 'white';
+                welcomeBtn.style.color = '#ff6600';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
